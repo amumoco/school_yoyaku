@@ -1,13 +1,19 @@
+import sys
+from pathlib import Path
+
 from utils import get_nowtime, args_to_str, get_current
 from send_discord import send_discord_message
 
-#---------------------------
+_LOG_DIR = Path(__file__).resolve().parent / "log"
+
+
+# ---------------------------
 # ログファイル名定義
-#---------------------------
+# ---------------------------
 def get_log_file():
     _, _, _, hour = get_current()
-    file_path = f"/home/amumoco/log/yoyaku_{hour}.log"
-    return file_path
+    _LOG_DIR.mkdir(parents=True, exist_ok=True)
+    return str(_LOG_DIR / f"yoyaku_{hour}.log")
 
 #---------------------------
 # ログ出力部品
@@ -53,4 +59,20 @@ def fail(*args, webhook_url=None, title=None):
 #---------------------------
 def debug(*args):
     base_log("DEBUG", *args)
+
+
+def terminal_step(*args, prefix: str = "STEP"):
+    """標準エラーへ即 flush。journalctl / docker logs / nohup で追いやすい。
+
+    config.TERMINAL_STEP_LOG が False のときは何もしない。
+    """
+    try:
+        import config as _cfg
+
+        if not getattr(_cfg, "TERMINAL_STEP_LOG", True):
+            return
+    except Exception:
+        return
+    line = args_to_str(*args)
+    print(f"[{prefix}] {line} ({get_nowtime()})", file=sys.stderr, flush=True)
 

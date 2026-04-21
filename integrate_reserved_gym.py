@@ -1,10 +1,14 @@
 import os
+from pathlib import Path
+
 import config
+
+_LOCK_DIR = Path(__file__).resolve().parent
 
 
 def integrate_txt(sports):
-    # パス設定
-    LOCK_FILE = "/home/amumoco/tmp/integrate_txt.lock"
+    # パス設定（プロジェクト直下のロックファイル）
+    LOCK_FILE = str(_LOCK_DIR / ".integrate_reserved_gym.lock")
     DEST_FILE = config.COM_RESERVED_TEXT
    
     reserved_txt = config.EACH_RESERVED_TEXT.format(sports=sports)

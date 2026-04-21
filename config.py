@@ -1,3 +1,19 @@
+from pathlib import Path
+
+# リポジトリ直下を基準にする（Windows / Linux どちらでも動く）
+_PROJECT_ROOT = Path(__file__).resolve().parent
+
+# Playwright（x_component.harp_chromium_page の既定）
+# 本番サーバーでは True が一般的。ローカルで画面を見ながら動かすときは False に変更。
+PLAYWRIGHT_HEADLESS = True
+# サーバーに Google Chrome が入っている場合 True にすると Incapsula 等が通りやすいことがある
+PLAYWRIGHT_USE_SYSTEM_CHROME = True
+# ヘッドレス時に「つづきを表示」待ち・goto リトライ等を増やすか。
+# False（既定）: サーバーでもローカル(表示)に近い短い待ち＝速い。失敗が増えたら True にする。
+PLAYWRIGHT_HEADLESS_EXTENDED_WAITS = False
+# True のとき log.terminal_step が stderr に進捗を出す（docker / systemd で追いやすい）
+TERMINAL_STEP_LOG = True
+
 BASE_DISCORD = "https://discord.com/api/webhooks/"
 
 SPORTS_SETTINGS = {
@@ -407,8 +423,8 @@ NEO_OVERVIEW_URL_THIRD_PART = "&pt%5B0%5D=1&pt%5B1%5D=2&usd={usd}T00%3A00%3A00&u
 MONTH_URL =  BASE_HARP + "FacilityAvailability/Index/011002/{facility_number}?rc=050&u%5B0%5D={sports_id}&pt%5B0%5D=1&pt%5B1%5D=2&ptn=1&d={ud}"
 DATE_URL = BASE_HARP + "FacilityAvailability/Index/011002/{facility_number}?u%5B0%5D={sports_id}&pt%5B0%5D=1&pt%5B1%5D=2&ptn=2&d={d}"
 OPE_CONFIRM_WEBHOOK_URL = BASE_DISCORD + "1330106490471841834/OUQ0G9joBmK_VSw1epT5AD2yHV-JsWAqZDEFBtJXaZUOLi4ycMOD8v0xEkGiTgndnzc8"
-RESERVED_TEXT = "/home/amumoco/school_yoyaku/reserved_gym.txt"
-COM_RESERVED_TEXT = "/home/amumoco/school_yoyaku/com_reserved_gym.txt"
-EACH_RESERVED_TEXT = "/home/amumoco/school_yoyaku/{sports}/reserved_gym.txt"
+RESERVED_TEXT = str(_PROJECT_ROOT / "reserved_gym.txt")
+COM_RESERVED_TEXT = str(_PROJECT_ROOT / "com_reserved_gym.txt")
+EACH_RESERVED_TEXT = str(_PROJECT_ROOT / "{sports}" / "reserved_gym.txt")
 ERROR_NOTICE_WEBHOOK_URL = BASE_DISCORD + "1369981054299148288/ey3PTmhzABm-sQ0rg-MPEl41oYZWX001CJYGmFoF8cUue4hzJhzc0zRmH7_SAGa0O3vc"
-INDEX_TEXT = "/home/amumoco/school_yoyaku/{sports}/login_info_index.txt"
+INDEX_TEXT = str(_PROJECT_ROOT / "{sports}" / "login_info_index.txt")
